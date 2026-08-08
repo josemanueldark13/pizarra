@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Slate | Digital Art Studio</title>
+
+  <!-- Tailwind y fuentes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+</head>
+
+<body class="bg-void text-slateText min-h-screen flex flex-col items-center py-6 px-4">
+
+  <header class="text-center mb-6">
+    <h1 class="font-gothic text-6xl text-mythicGold mb-1">Magic Slate</h1>
+    <p class="text-[10px] tracking-[0.5em] opacity-50 uppercase">
+      Professional Digital Canvas
+    </p>
+  </header>
+
+  <main class="main-container w-full max-w-[95vw] grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- TOOLBAR -->
+    <aside class="lg:col-span-1 tool-sidebar flex lg:flex-col items-center justify-center gap-6 p-4 rounded-2xl border border-mythicGold/20 bg-white/5">
+
+      <div id="color-picker" class="flex lg:flex-col gap-3">
+        <div class="color-swatch active" style="background:#ffd700" data-color="#ffd700"></div>
+        <div class="color-swatch" style="background:#e2e2e2" data-color="#e2e2e2"></div>
+        <div class="color-swatch" style="background:#ff4d4d" data-color="#ff4d4d"></div>
+        <div class="color-swatch" style="background:#22d3ee" data-color="#22d3ee"></div>
+      </div>
+
+      <div class="h-px w-full bg-mythicGold/20"></div>
+
+      <div id="size-picker" class="flex lg:flex-col gap-4 text-slateText">
+        <button class="size-btn text-xs font-bold" data-size="3">3px</button>
+        <button class="size-btn active text-mythicGold font-bold" data-size="8">8px</button>
+        <button class="size-btn text-xl font-bold" data-size="20">20px</button>
+      </div>
+
+    </aside>
+
+    <!-- CANVAS -->
+    <div class="lg:col-span-11 flex flex-col gap-4">
+
+      <div class="canvas-wrapper rounded-3xl overflow-hidden shadow-2xl border border-mythicGold/30 bg-black/40">
+        <canvas id="main-canvas"></canvas>
+      </div>
+
+      <!-- CONTROLS -->
+      <footer class="flex flex-wrap items-center justify-between gap-4 bg-white/5 p-4 rounded-2xl border border-white/10">
+
+        <div class="flex gap-2">
+          <button id="undo-btn" class="ctrl-btn" title="Deshacer">↶</button>
+          <button id="eraser-btn" class="ctrl-btn" title="Goma">⌫</button>
+          <button id="clear-btn" class="ctrl-btn text-red-400" title="Limpiar">✕</button>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="copy-btn" class="action-btn-outline">COPIAR</button>
+          <button id="share-btn" class="action-btn-outline">COMPARTIR</button>
+          <button id="download-btn" class="action-btn-gold">DESCARGAR PNG</button>
+        </div>
+
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast-notification">Acción completada</div>
+
+  <!-- APP SCRIPT -->
+  <script src="assets/js/app.js"></script>
+
+  <!-- SERVICE WORKER (ACTIVO Y LIMPIO) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('SW activo', reg))
+        .catch(err => console.error('SW error', err));
+    }
+  </script>
+
+</body>
+</html>

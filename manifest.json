@@ -1,0 +1,39 @@
+{
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "lang": "es-AR",
+  "name": "Pizarra Magic Slate",
+  "short_name": "MagicSlate",
+  "scope": "/",
+  "start_url": "./index.html",
+  "theme_color": "#2563eb",
+  "id": "com.josemanuel.magic-slate",
+  "description": "Aplicación digital de arte para dibujar, crear y comunicar en línea.",
+  "categories": [
+    "graphics-design",
+    "multimedia",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",	
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/magic-slate.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "Pantalla principal de Magic Slate"
+    }
+  ]
+}
